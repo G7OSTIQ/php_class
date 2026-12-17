@@ -1,5 +1,5 @@
 <?php 
-    $serverRoot = $_SERVER['DOCUMENT_ROOT']."/2026-1stPhpProject/dbProject/";
+    $serverRoot = $_SERVER['DOCUMENT_ROOT']."/2026-1stPhpProject/php_class/dbProject/";
 
     require_once $serverRoot."includes/dbh.php";
     require_once $serverRoot."includes/functions.php";

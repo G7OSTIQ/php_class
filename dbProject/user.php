@@ -1,5 +1,4 @@
 <?php
-    // Must run before any HTML output, otherwise header() redirect fails
     if(!isset($_GET['id'])){
         header("location: users.php");
         exit();
@@ -101,41 +100,6 @@
     </div>
 </div>
 
-<!-- Success / error messages (same as in register.php) -->
-        <?php
-            // print_r($_GET);
-            if(isset($_GET['success']) && $_GET['success'] == "true") {
-                ?>
-                    <div class="container ">
-                        <div class="row">
-                            <div class="col-6 mx-auto border border-success rounded-5 mt-8 px-8 pt-5 fg-success bg-subtle-success">
-                                <h5>Success</h5>
-                                <p>Your account has been updated!</p>
-                            </div>
-                        </div>
-                    </div>
-                <?php
-            }
-
-            if(isset($_GET['success']) && $_GET['success'] == "false"){
-                ?>
-                    <div class="container ">
-                        <div class="row">
-                            <div class="col-6 mx-auto border border-danger rounded-5 mt-8 px-8 pt-5 fg-danger bg-subtle-danger">
-                                <h5>Errors:</h5>
-                                <ul>
-                                    <?php if(isset($_GET['emptyinput'])){ ?>
-                                        <li>Please fill in all fields</li>
-                                    <?php } ?>
-                                    <?php if(isset($_GET['passwordsdonotmatch'])){ ?>
-                                        <li>Passwords must match</li>
-                                    <?php } ?>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                <?php
-            }
-        ?>
+<?php showMessages("Your account has been updated!"); ?>
 
 <?php include 'templates/footer.php'; ?>

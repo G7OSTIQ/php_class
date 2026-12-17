@@ -18,17 +18,16 @@ body{
     color:var(--bs-red-800);
 }
 
-#registrationForm .form-control {
+#registrationForm .form-control{
     color:var(--bs-red-800);
     background-color: var(--bs-brown-050);
     border-color:var(--bs-red-800);
 }
 
 #userForm .form-control{
-    color:var(--bs-red-800);
-    background-color: transparent;
-    border:none;
-    box-shadow: none;
+    color: var(--bs-red-800);
+    background-color: var(--bs-brown-050);
+    border-color: var(--bs-red-800);
 }
 
 #registrationForm .form-control:focus,

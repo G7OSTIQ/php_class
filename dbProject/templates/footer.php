@@ -1,7 +1,6 @@
 <footer class="container-fluid bg-black" >
     <div class="row">
         <div class="col d-flex justify-content-center ">
-            <p class="fg-white">&copy; Matthew Cumbo | 2026</p>
         </div>
     </div>
 </footer>

@@ -67,11 +67,6 @@ function register($conn,$username,$firstName,$lastName,$dob,$email,$password){
 }
 
 function editUser($conn,$userId,$firstName,$lastName,$dob,$password){
-    /*
-        Very similar to register(), but instead of INSERT (adding a new row) we use UPDATE (changing an existing row).
-        The WHERE part is very important: it makes sure we only change the row of THIS user.
-        Without WHERE, every user in the table would be updated!
-    */
     $sql = "UPDATE user SET firstName = ?, lastName = ?, dob = ?, password = ? WHERE id = ?;";
 
     $stmt = mysqli_stmt_init($conn);
@@ -81,7 +76,6 @@ function editUser($conn,$userId,$firstName,$lastName,$dob,$password){
         exit();
     }
 
-    // Each ? in the SQL is replaced in order: firstName, lastName, dob, password (all strings "s"), then id (integer "i")
     mysqli_stmt_bind_param($stmt,"ssssi",$firstName,$lastName,$dob,$password,$userId);
 
     mysqli_stmt_execute($stmt);
@@ -89,6 +83,36 @@ function editUser($conn,$userId,$firstName,$lastName,$dob,$password){
 }
 
 
+function showMessages($successMessage){
+    // The success box
+    if(isset($_GET['success']) && $_GET['success'] == "true"){
+        echo '<div class="container"><div class="row">';
+        echo '<div class="col-6 mx-auto border border-success rounded-5 mt-8 px-8 pt-5 fg-success bg-subtle-success">';
+        echo '<h5>Success</h5>';
+        echo "<p>{$successMessage}</p>";
+        echo '</div></div></div>';
+    }
+
+    // The error box
+    if(isset($_GET['success']) && $_GET['success'] == "false"){
+        $errors = [
+            "emptyinput"          => "Please fill in all fields",
+            "passwordsdonotmatch" => "Passwords must match",
+            "invalidusername"     => "Username must not contain symbols",
+            "invalidemail"        => "Email not in correct format"
+        ];
+
+        echo '<div class="container"><div class="row">';
+        echo '<div class="col-6 mx-auto border border-danger rounded-5 mt-8 px-8 pt-5 fg-danger bg-subtle-danger">';
+        echo '<h5>Errors:</h5><ul>';
+        foreach($errors as $key => $message){
+            if(isset($_GET[$key])){
+                echo "<li>{$message}</li>";
+            }
+        }
+        echo '</ul></div></div></div>';
+    }
+}
 
 
 
