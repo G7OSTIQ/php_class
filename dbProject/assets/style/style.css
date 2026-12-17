@@ -1,0 +1,58 @@
+html{
+    scrollbar-gutter: auto !important;
+}
+
+body{
+    background-color: var(--bs-brown-050);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin:0;
+    padding:0;
+}
+
+.main{
+    border-color:var(--bs-red-800);
+    background-color: var(--bs-brown-050);
+    border-width: 2px;
+    color:var(--bs-red-800);
+}
+
+#registrationForm .form-control {
+    color:var(--bs-red-800);
+    background-color: var(--bs-brown-050);
+    border-color:var(--bs-red-800);
+}
+
+#userForm .form-control{
+    color:var(--bs-red-800);
+    background-color: transparent;
+    border:none;
+    box-shadow: none;
+}
+
+#registrationForm .form-control:focus,
+#userForm .form-control:focus{
+    color:var(--bs-red-800);
+    background-color: var(--bs-brown-050);
+    border-color:var(--bs-red-800);
+    box-shadow: inset 0px 0px 4px 1px rgba(138, 21, 21, 0.62);
+    -webkit-box-shadow: inset 0px 0px 4px 1px rgba(138, 21, 21, 0.62);
+    outline:none;
+} 
+
+#registrationForm button,
+#userForm button{
+    background-color: var(--bs-red-800);
+    border:1px solid var(--bs-red-800);
+}
+
+#registrationForm button:hover,
+#userForm button:hover{
+    background-color: var(--bs-brown-050);
+    color:var(--bs-red-800);
+}
+
+footer{
+    margin-top:auto;
+}
